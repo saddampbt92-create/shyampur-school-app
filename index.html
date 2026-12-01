@@ -6,77 +6,209 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1769aa">
 <meta name="description" content="Shyampur Sugar Mills High School App">
-<link rel="manifest" href="manifest.json">
+
+<link rel="manifest" href="./manifest.json">
+
 <title>Shyampur School App</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f6fc;color:#18334d}
-header{background:linear-gradient(135deg,#1769aa,#073b70);color:white;padding:35px 15px;text-align:center;border-radius:0 0 28px 28px}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f1f6fc;
+  color:#18334d;
+}
+
+header{
+  background:linear-gradient(135deg,#1769aa,#073b70);
+  color:white;
+  padding:35px 15px;
+  text-align:center;
+  border-radius:0 0 28px 28px;
+}
+
 .logo{font-size:55px}
+
 header h2{font-size:23px}
-main{max-width:480px;margin:25px auto;padding:0 15px}
-.card{background:white;padding:22px;border-radius:18px;margin-bottom:18px;box-shadow:0 5px 20px #173d6012}
+
+main{
+  max-width:480px;
+  margin:25px auto;
+  padding:0 15px;
+}
+
+.card{
+  background:white;
+  padding:22px;
+  border-radius:18px;
+  margin-bottom:18px;
+  box-shadow:0 5px 20px #173d6012;
+}
+
 .card h3{margin-top:0}
-.card p{color:#65788b;line-height:1.6;font-size:14px}
-.btn{display:block;width:100%;padding:15px;background:#1769aa;color:white;text-decoration:none;text-align:center;border:0;border-radius:12px;font-size:16px;font-weight:bold}
-.install{background:#087c61;margin-top:12px}
-footer{text-align:center;padding:20px;color:#718096;font-size:12px}
+
+.card p{
+  color:#65788b;
+  line-height:1.6;
+  font-size:14px;
+}
+
+.btn{
+  display:block;
+  width:100%;
+  padding:15px;
+  background:#1769aa;
+  color:white;
+  text-decoration:none;
+  text-align:center;
+  border:0;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.install{
+  background:#087c61;
+  margin-top:12px;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  color:#718096;
+  font-size:12px;
+}
+
+[hidden]{display:none!important}
 </style>
 </head>
 
 <body>
+
 <header>
-<div class="logo">🎓</div>
-<h2>SHYAMPUR SCHOOL APP</h2>
-<p>শ্যামপুর সুগার মিলস হাই স্কুল</p>
-<p>শ্যামপুর, বদরগঞ্জ, রংপুর</p>
+  <div class="logo">🎓</div>
+  <h2>SHYAMPUR SCHOOL APP</h2>
+  <p>শ্যামপুর সুগার মিলস হাই স্কুল</p>
+  <p>শ্যামপুর, বদরগঞ্জ, রংপুর</p>
 </header>
 
 <main>
-<div class="card">
-<h3>🏫 School Management</h3>
-<p>শিক্ষার্থী, শিক্ষক, উপস্থিতি, পরীক্ষা ও ফলাফল ব্যবস্থাপনা।</p>
-<a class="btn" href="https://script.google.com/macros/s/AKfycbwQoFFvMxMZcBhBMiKT---jiERITkXU0J3jT4vC8zsyMngq5zmq-Qj9Eh22N7mEuMQW/exec">
-Open School Management
-</a>
-</div>
 
-<div class="card">
-<h3>📱 Install Application</h3>
-<p>মোবাইলের Home Screen-এ অ্যাপটি ইনস্টল করো।</p>
-<button id="installBtn" class="btn install" hidden>Install App</button>
-<p id="msg">ইনস্টল অপশন প্রস্তুত হচ্ছে...</p>
-</div>
+  <div class="card">
+    <h3>🏫 School Management</h3>
+    <p>শিক্ষার্থী, শিক্ষক, উপস্থিতি, পরীক্ষা ও ফলাফল ব্যবস্থাপনা।</p>
+
+    <a class="btn"
+       href="https://script.google.com/macros/s/AKfycbwQoFFvMxMZcBhBMiKT---jiERITkXU0J3jT4vC8zsyMngq5zmq-Qj9Eh22N7mEuMQW/exec">
+       Open School Management
+    </a>
+  </div>
+
+  <div class="card" id="installCard">
+    <h3>📱 Install Application</h3>
+    <p id="msg">ইনস্টল অবস্থা পরীক্ষা করা হচ্ছে...</p>
+
+    <button id="installBtn" class="btn install" hidden>
+      Install App
+    </button>
+  </div>
+
 </main>
 
-<footer>© 2026 Shyampur Sugar Mills High School</footer>
+<footer>
+  © 2026 Shyampur Sugar Mills High School
+</footer>
 
 <script>
-let promptEvent;
-const btn=document.getElementById("installBtn");
+let promptEvent = null;
 
-window.addEventListener("beforeinstallprompt",e=>{
-e.preventDefault();
-promptEvent=e;
-btn.hidden=false;
-document.getElementById("msg").textContent="অ্যাপ ইনস্টল করার জন্য প্রস্তুত।";
+const btn = document.getElementById("installBtn");
+const msg = document.getElementById("msg");
+
+// অ্যাপ ইনস্টল হয়েছে কি না পরীক্ষা
+function checkAppInstalled(){
+
+  const isInstalled =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+
+  if(isInstalled){
+    btn.hidden = true;
+    msg.textContent = "অ্যাপটি ইতোমধ্যে ইনস্টল করা হয়েছে।";
+    return true;
+  }
+
+  return false;
+}
+
+// শুরুতেই পরীক্ষা
+const installed = checkAppInstalled();
+
+// ব্রাউজার ইনস্টল অপশন দিলে
+window.addEventListener("beforeinstallprompt", (e)=>{
+
+  e.preventDefault();
+
+  if(checkAppInstalled()) return;
+
+  promptEvent = e;
+
+  btn.hidden = false;
+  msg.textContent = "অ্যাপ ইনস্টল করার জন্য প্রস্তুত।";
+
 });
 
-btn.addEventListener("click",async()=>{
-if(!promptEvent)return;
-promptEvent.prompt();
-await promptEvent.userChoice;
-promptEvent=null;
-btn.hidden=true;
+// Install button
+btn.addEventListener("click", async ()=>{
+
+  if(!promptEvent){
+    msg.textContent = "ব্রাউজারের Install অপশন ব্যবহার করুন।";
+    return;
+  }
+
+  promptEvent.prompt();
+
+  const result = await promptEvent.userChoice;
+
+  if(result.outcome === "accepted"){
+    msg.textContent = "অ্যাপ ইনস্টল করা হয়েছে।";
+    btn.hidden = true;
+  }else{
+    msg.textContent = "ইনস্টল বাতিল করা হয়েছে।";
+  }
+
+  promptEvent = null;
+
 });
 
+// ইনস্টল হওয়ার পর
+window.addEventListener("appinstalled", ()=>{
+
+  btn.hidden = true;
+  msg.textContent = "অ্যাপটি সফলভাবে ইনস্টল হয়েছে।";
+
+});
+
+// Display mode পরিবর্তন হলে
+const displayMode = window.matchMedia("(display-mode: standalone)");
+
+displayMode.addEventListener("change", checkAppInstalled);
+
+// Service Worker
 if("serviceWorker" in navigator){
-window.addEventListener("load",()=>{
-navigator.serviceWorker.register("./service-worker.js")
-.catch(console.error);
-});
+
+  window.addEventListener("load", ()=>{
+
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("Service Worker Error:", error));
+
+  });
+
 }
 </script>
+
 </body>
 </html>
