@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "shyampur-school-v2";
+const CACHE_NAME = "shyampur-school-v3";
 
 const FILES_TO_CACHE = [
   "./",
@@ -22,7 +22,8 @@ self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys =>
       Promise.all(
-        keys.filter(key => key !== CACHE_NAME)
+        keys
+          .filter(key => key !== CACHE_NAME)
           .map(key => caches.delete(key))
       )
     )
